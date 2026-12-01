@@ -4,7 +4,7 @@ ASFLAGS = -f elf
 LDFLAGS = -T source/link.ld -melf_i386
 CC = gcc
 CFLAGS = -m32 -ffreestanding -nostdlib -nostdinc -fno-builtin -fno-stack-protector -fno-pie -fno-pic -nostartfiles -nodefaultlibs -Wall -Wextra -Werror -c
-OBJECTS = source/loader.o source/functions.o
+OBJECTS = source/loader.o source/functions.o source/kmain.o
 
 all: os.iso
 
@@ -27,7 +27,7 @@ os.iso: kernel.elf iso/boot/grub/menu.lst
 	    iso
 
 run: os.iso
-	qemu-system-i386 -nographic -boot d -cdrom os.iso -m 32 -d cpu -D logQ.txt
+	qemu-system-i386 -display curses -monitor telnet::45454,server,nowait -serial mon:stdio -boot d -cdrom os.iso -m 32 -d cpu -D logQ.txt
 
 source/%.o: source/%.asm
 	$(AS) $(ASFLAGS) $< -o $@
