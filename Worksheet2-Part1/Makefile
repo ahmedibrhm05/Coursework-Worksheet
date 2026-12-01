@@ -2,8 +2,9 @@ AS = nasm
 LD = ld
 ASFLAGS = -f elf
 LDFLAGS = -T source/link.ld -melf_i386
-
-OBJECTS = source/loader.o
+CC = gcc
+CFLAGS = -m32 -ffreestanding -nostdlib -nostdinc -fno-builtin -fno-stack-protector -fno-pie -fno-pic -nostartfiles -nodefaultlibs -Wall -Wextra -Werror -c
+OBJECTS = source/loader.o source/functions.o
 
 all: os.iso
 
@@ -30,6 +31,9 @@ run: os.iso
 
 source/%.o: source/%.asm
 	$(AS) $(ASFLAGS) $< -o $@
+
+source/%.o: source/%.c
+	$(CC) $(CFLAGS) $< -o $@
 
 clean:
 	rm -f source/*.o kernel.elf os.iso logQ.txt iso/boot/kernel.elf iso/boot/grub/stage2_eltorito
