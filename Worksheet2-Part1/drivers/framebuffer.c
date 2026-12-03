@@ -59,3 +59,33 @@ void fb_print(const char *s)
     }
     fb_move(cursor_pos % FB_COLS, cursor_pos / FB_COLS);
 }
+void fb_print_int(int n)
+{
+    char digits[12];
+    int count = 0;
+    unsigned int u;
+
+    if (n < 0) {
+        fb_print("-");
+        u = (unsigned int)(-(n + 1)) + 1;
+    } else {
+        u = n;
+    }
+
+    if (u == 0) {
+        fb_print("0");
+        return;
+    }
+
+    while (u > 0) {
+        digits[count++] = '0' + (u % 10);
+        u /= 10;
+    }
+
+    while (count > 0) {
+        char s[2];
+        s[0] = digits[--count];
+        s[1] = '\0';
+        fb_print(s);
+    }
+}

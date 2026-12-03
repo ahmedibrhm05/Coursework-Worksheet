@@ -27,7 +27,7 @@ os.iso: kernel.elf iso/boot/grub/menu.lst
 	    iso
 
 run: os.iso
-	qemu-system-i386 -display curses -monitor telnet::45454,server,nowait -serial mon:stdio -boot d -cdrom os.iso -m 32 -d cpu -D logQ.txt
+	qemu-system-i386 -display curses -monitor telnet::43360,server,nowait -serial mon:stdio -boot d -cdrom os.iso -m 32 -d cpu -D logQ.txt
 
 source/%.o: source/%.asm
 	$(AS) $(ASFLAGS) $< -o $@

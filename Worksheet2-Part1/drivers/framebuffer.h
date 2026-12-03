@@ -25,5 +25,6 @@ void fb_clear(void);
 void fb_move(unsigned short x, unsigned short y);
 void fb_set_colour(unsigned char fg);
 void fb_print(const char *s);
+void fb_print_int(int n);
 
 #endif
