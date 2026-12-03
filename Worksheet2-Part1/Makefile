@@ -4,7 +4,7 @@ ASFLAGS = -f elf
 LDFLAGS = -T source/link.ld -melf_i386
 CC = gcc
 CFLAGS = -m32 -ffreestanding -nostdlib -nostdinc -fno-builtin -fno-stack-protector -fno-pie -fno-pic -nostartfiles -nodefaultlibs -Wall -Wextra -Werror -c
-OBJECTS = source/loader.o source/functions.o source/kmain.o
+OBJECTS = source/loader.o source/functions.o source/kmain.o drivers/framebuffer.o drivers/io.o
 
 all: os.iso
 
@@ -34,8 +34,12 @@ source/%.o: source/%.asm
 
 source/%.o: source/%.c
 	$(CC) $(CFLAGS) $< -o $@
+drivers/%.o: drivers/%.asm
+	$(AS) $(ASFLAGS) $< -o $@
 
+drivers/%.o: drivers/%.c
+	$(CC) $(CFLAGS) $< -o $@
 clean:
-	rm -f source/*.o kernel.elf os.iso logQ.txt iso/boot/kernel.elf iso/boot/grub/stage2_eltorito
+		rm -f source/*.o drivers/*.o kernel.elf os.iso logQ.txt iso/boot/kernel.elf iso/boot/grub/stage2_eltorito
 
 .PHONY: all run clean
